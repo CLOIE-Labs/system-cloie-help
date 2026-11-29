@@ -7,10 +7,11 @@
  *
  * Accepts a YouTube watch/share URL or a bare video id.
  */
-const { title, url, duration } = Astro.props as {
+const { title, url, duration, startSeconds } = Astro.props as {
   title: string;
   url?: string;
   duration?: string;
+  startSeconds?: number;
 };
 
 const toId = (value: string): string | null => {
@@ -25,7 +26,7 @@ const videoId = url ? toId(url) : null;
   videoId ? (
     <figure class="video-guide__figure">
       <iframe
-        src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+        src={`https://www.youtube-nocookie.com/embed/${videoId}${startSeconds ? `?start=${startSeconds}` : ''}`}
         title={title}
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
@@ -39,7 +40,7 @@ const videoId = url ? toId(url) : null;
         </div>
         <a
           class="video-guide__cta"
-          href={`https://www.youtube.com/watch?v=${videoId}`}
+          href={`https://www.youtube.com/watch?v=${videoId}${startSeconds ? `&t=${startSeconds}s` : ''}`}
           target="_blank"
           rel="noopener noreferrer"
         >
